@@ -1,4 +1,3 @@
-cat > phishing_analysis_report.md << 'EOF'
 # Phishing Email Analysis Report
 
 ## Disclaimer
@@ -72,5 +71,3 @@ and an executable attachment together provides strong evidence of phishing.
 - Report the email as phishing/spam and delete it.
 - If credentials were ever entered on a similar past email, change the
   password immediately and enable multi-factor authentication.
-EOF
-cat phishing_analysis_report.md
