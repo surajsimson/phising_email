@@ -53,6 +53,19 @@ A legitimate email from Flipkart would pass SPF/DKIM/DMARC checks and originate 
 - **Fear / loss aversion:** threatens "permanant loss of access" to the account, orders, and wallet balance.
 - **Authority:** impersonates a trusted, well-known brand (Flipkart) to borrow its credibility.
 - **Call to action with a disguised link:** a single prominent button/link funnels the victim toward the fake page, making it the easiest thing to click.
+## Indicators Found
+
+| # | Category | Indicator | Evidence from the email | Risk |
+|---|---|---|---|---|
+| 1 | Sender spoofing | Lookalike / unofficial domain | `support@flipkart-security-alerts.com` instead of an `@flipkart.com` address | High |
+| 2 | Sender spoofing | Reply-To differs from From | Reply-To: `flipkart.verify@mail-secure-update.net`, a different domain entirely | High |
+| 3 | Header authentication | SPF, DKIM and DMARC all fail | `Authentication-Results: spf=fail; dkim=fail; dmarc=fail` | High |
+| 4 | Header analysis | Suspicious originating server | `Received: from unknown-host-203-0-113-45...ru` | High |
+| 5 | Links | Mismatched / unrelated URL | Link text says "Verify My Account", actual URL domain is `secure-loginhelp.com`, not flipkart.com | High |
+| 6 | Attachment | Executable disguised as a form | `Account_Verification_Form.exe` | High |
+| 7 | Content | Urgency / threatening language | "24 Hours", "permanant suspension", "permanant loss of access" | Medium |
+| 8 | Content | Generic greeting, no personalization | "Dear Valued Customer" | Low |
+| 9 | Content | Spelling and grammar errors | "unusal", "acount", "unrecognised", "permanant", "you're" used instead of "your" | Low |
 
 ## Conclusion
 This email is a phishing attempt. It impersonates Flipkart using a lookalike
