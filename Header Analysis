@@ -1,0 +1,18 @@
+## Header Analysis
+Headers were analyzed using MXToolbox Email Header Analyzer.
+
+- **DMARC:** No DMARC record found for the sending domain — the domain has
+  no DMARC policy published at all, which is itself unusual for a domain
+  claiming to send account-security notifications.
+- **SPF Alignment:** Failed.
+- **SPF Authenticated:** Failed — the sending IP is not authorized to send
+  mail for this domain.
+- **DKIM Alignment:** Failed.
+- **DKIM Authenticated:** Failed — no valid DKIM signature matching the
+  From domain was found.
+- **Received Delay:** 0 seconds (single hop in this sample).
+
+Every authentication check available either failed or was missing
+entirely. A legitimate email from Flipkart would pass SPF and DKIM
+alignment/authentication and originate from a domain with a published
+DMARC policy.
