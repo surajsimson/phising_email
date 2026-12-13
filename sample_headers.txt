@@ -1,0 +1,10 @@
+Return-Path: <bounce@mail-secure-update.net>
+Received: from unknown-host-203-0-113-45.ru (203.0.113.45) by mx.example.com; Sun, 13 Dec 2026 05:40:00 +0000
+From: "Flipkart Support" <support@flipkart-security-alerts.com>
+Reply-To: flipkart.verify@mail-secure-update.net
+To: customer@example.com
+Subject: URGENT: Your Flipkart Account Will Be Suspended in 24 Hours!!
+Date: Sun, 13 Dec 2026 05:40:00 +0000
+Message-ID: <7729a@mail-secure-update.net>
+Authentication-Results: mx.example.com; spf=fail smtp.mailfrom=mail-secure-update.net; dkim=fail; dmarc=fail
+Content-Type: text/plain; charset="UTF-8"
