@@ -40,6 +40,6 @@ See `phishing_analysis_report.md` for the full indicator table and analysis.
 - `sample_headers.txt`: the email's headers used for the header analysis
 - `phishing_analysis_report.md`: full report with indicators, header
   analysis, social engineering tactics and recommended actions
-- `screenshots/`: screenshot(s) of the header analyzer output (if added)
+- `screenshots/`: screenshot(s) of the header analyzer output 
 
 
