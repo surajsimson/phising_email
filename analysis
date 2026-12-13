@@ -1,0 +1,76 @@
+cat > phishing_analysis_report.md << 'EOF'
+# Phishing Email Analysis Report
+
+## Disclaimer
+The email sample in this repository is a fictional example created for this
+training exercise. All domains and addresses are fabricated or use
+reserved/documentation IP ranges (RFC 5737) and do not belong to Flipkart
+or any real organization. No real company, person, or system was involved.
+
+## Objective
+Identify phishing characteristics in a suspicious email sample, impersonating
+a well-known e-commerce brand (Flipkart), using manual inspection and an
+online email header analyzer.
+
+## Tools Used
+- Text editor (sample email and headers saved as .txt)
+- Google Admin Toolbox - Messageheader (https://toolbox.googleapps.com/apps/messageheader/)
+- Manual link/URL inspection (no links were clicked)
+
+## Email Summary
+- Subject: URGENT: Your Flipkart Account Will Be Suspended in 24 Hours!!
+- Claimed sender: Flipkart Support
+- From address: support@flipkart-security-alerts.com
+- Reply-To address: flipkart.verify@mail-secure-update.net
+- Attachment: Account_Verification_Form.exe
+
+## Indicators Found
+
+| # | Category | Indicator | Evidence from the email | Risk |
+|---|---|---|---|---|
+| 1 | Sender spoofing | Lookalike / unofficial domain | `support@flipkart-security-alerts.com` instead of an `@flipkart.com` address | High |
+| 2 | Sender spoofing | Reply-To differs from From | Reply-To: `flipkart.verify@mail-secure-update.net`, a different domain entirely | High |
+| 3 | Header authentication | SPF, DKIM and DMARC all fail | `Authentication-Results: spf=fail; dkim=fail; dmarc=fail` | High |
+| 4 | Header analysis | Suspicious originating server | `Received: from unknown-host-203-0-113-45...ru` | High |
+| 5 | Links | Mismatched / unrelated URL | Link text says "Verify My Account", actual URL domain is `secure-loginhelp.com`, not flipkart.com | High |
+| 6 | Attachment | Executable disguised as a form | `Account_Verification_Form.exe` | High |
+| 7 | Content | Urgency / threatening language | "24 Hours", "permanant suspension", "permanant loss of access" | Medium |
+| 8 | Content | Generic greeting, no personalization | "Dear Valued Customer" | Low |
+| 9 | Content | Spelling and grammar errors | "unusal", "acount", "unrecognised", "permanant", "you're" used instead of "your" | Low |
+
+## Header Analysis
+Headers were run through Google Admin Toolbox - Messageheader.
+
+- **SPF:** fail — the sending server is not authorized to send mail for the claimed domain.
+- **DKIM:** fail — the message signature could not be verified.
+- **DMARC:** fail — the message fails the domain's published policy.
+- **Received path:** the originating host is on an unrelated, suspicious-looking domain, not a Flipkart or known mail-provider server.
+- **Return-Path:** `bounce@mail-secure-update.net`, a third domain, different again from both the From and Reply-To addresses.
+
+A legitimate email from Flipkart would pass SPF/DKIM/DMARC checks and originate from Flipkart's own or a known transactional-email provider's mail servers.
+
+## Social Engineering Tactics Used
+- **Urgency:** a 24-hour deadline pressures the reader to act before thinking it through.
+- **Fear / loss aversion:** threatens "permanant loss of access" to the account, orders, and wallet balance.
+- **Authority:** impersonates a trusted, well-known brand (Flipkart) to borrow its credibility.
+- **Call to action with a disguised link:** a single prominent button/link funnels the victim toward the fake page, making it the easiest thing to click.
+
+## Conclusion
+This email is a phishing attempt. It impersonates Flipkart using a lookalike
+sender domain, fails all three email authentication checks (SPF, DKIM,
+DMARC), links to a domain unrelated to Flipkart, carries a suspicious
+executable attachment, and uses urgency-based language with multiple
+spelling errors. No single indicator alone is conclusive, but the
+combination of a spoofed sender, failed authentication, a mismatched URL,
+and an executable attachment together provides strong evidence of phishing.
+
+## Recommended Actions
+- Do not click any links or open the attachment.
+- Do not reply to the email or provide any personal/payment details.
+- Verify any account concern by navigating directly to flipkart.com in a
+  browser, not via the email's link.
+- Report the email as phishing/spam and delete it.
+- If credentials were ever entered on a similar past email, change the
+  password immediately and enable multi-factor authentication.
+EOF
+cat phishing_analysis_report.md
