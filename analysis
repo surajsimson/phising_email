@@ -38,15 +38,24 @@ online email header analyzer.
 | 9 | Content | Spelling and grammar errors | "unusal", "acount", "unrecognised", "permanant", "you're" used instead of "your" | Low |
 
 ## Header Analysis
-Headers were run through Google Admin Toolbox - Messageheader.
+## Header Analysis
+Headers were analyzed using MXToolbox Email Header Analyzer.
 
-- **SPF:** fail — the sending server is not authorized to send mail for the claimed domain.
-- **DKIM:** fail — the message signature could not be verified.
-- **DMARC:** fail — the message fails the domain's published policy.
-- **Received path:** the originating host is on an unrelated, suspicious-looking domain, not a Flipkart or known mail-provider server.
-- **Return-Path:** `bounce@mail-secure-update.net`, a third domain, different again from both the From and Reply-To addresses.
+- **DMARC:** No DMARC record found for the sending domain — the domain has
+  no DMARC policy published at all, which is itself unusual for a domain
+  claiming to send account-security notifications.
+- **SPF Alignment:** Failed.
+- **SPF Authenticated:** Failed — the sending IP is not authorized to send
+  mail for this domain.
+- **DKIM Alignment:** Failed.
+- **DKIM Authenticated:** Failed — no valid DKIM signature matching the
+  From domain was found.
+- **Received Delay:** 0 seconds (single hop in this sample).
 
-A legitimate email from Flipkart would pass SPF/DKIM/DMARC checks and originate from Flipkart's own or a known transactional-email provider's mail servers.
+Every authentication check available either failed or was missing
+entirely. A legitimate email from Flipkart would pass SPF and DKIM
+alignment/authentication and originate from a domain with a published
+DMARC policy.
 
 ## Social Engineering Tactics Used
 - **Urgency:** a 24-hour deadline pressures the reader to act before thinking it through.
