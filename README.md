@@ -42,24 +42,4 @@ See `phishing_analysis_report.md` for the full indicator table and analysis.
   analysis, social engineering tactics and recommended actions
 - `screenshots/`: screenshot(s) of the header analyzer output (if added)
 
-## Interview Questions (short answers)
-1. **Phishing:** tricking people with fake messages or websites to steal
-   credentials, money, or data.
-2. **Identifying a phishing email:** check the sender domain, look for
-   urgent language, mismatched links, suspicious attachments, and
-   spelling/grammar errors.
-3. **Email spoofing:** forging the sender address so an email appears to
-   come from a trusted source.
-4. **Why dangerous:** they lead to credential theft, malware infection,
-   financial fraud, and data breaches.
-5. **Verifying sender authenticity:** check SPF/DKIM/DMARC results in the
-   headers, and contact the organization directly through its official
-   website rather than the email.
-6. **Header analysis tools:** Google Admin Toolbox - Messageheader,
-   MXToolbox Email Header Analyzer.
-7. **Actions on suspected phishing:** do not click or open attachments,
-   report it as phishing, delete it, and change passwords/enable MFA if
-   you interacted with it.
-8. **Social engineering in phishing:** attackers use urgency, fear,
-   authority (impersonating trusted brands), and rewards to manipulate
-   victims into acting without thinking.
+
